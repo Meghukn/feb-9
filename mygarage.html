@@ -1,0 +1,94 @@
+<!DOCTYPE html>                                          <!--just to tell the browser that we are using modern html-->
+<html lang="en">                                                   <!--were the page starts-->
+  <head>
+    <meta charset="UTF-8">                                      <!--to set the character encoding for the document-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!--to ensure the page is responsive and looks good on all devices-->
+    <title id = "title" >MyGarage dashboard</title>
+
+    <!--Styles-->
+    <link rel="stylesheet" href="garageStyle.css">
+  </head>
+  <body>
+
+    <!--App Root-->
+
+    <div class="dashboard">
+      <!-- Sidebar for navigation -->
+      <aside class="sidebar">
+        <h2 class="logo">My Garage</h2>
+        <nav class="nav">
+          <ul>
+            <li class="active">Dashboard</li>
+            <li>Vehicles</li>
+            <li>Settings</li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main content area -->
+      <div class="main-area">
+
+        <!--Header-->
+        <header class="header">
+          <h1>Dashboard</h1>
+        </header>
+
+
+        <!--Content-->
+        <main class="content">
+
+          <!--Dashboard View-->
+          <section id="view-dashboard" class="view">
+            <h3>Overview</h3>
+
+            <div class="stat">
+              <p>Total Vehicles</p>
+              <span id="total-count">0</span>
+            </div>
+          </section>
+
+          <!--Vehicles View-->
+
+          <section id="view-vehicles" class="view hidden">
+            <h3>Vehicle List</h3>
+
+            <!--Loading Indicator-->
+            <p id="loading-text" class="hidden">
+              Loading vehicles...
+            </p>
+            <form id="add-vehicle-form" class="add-form">
+              <input 
+              type="text" 
+              id="vehicle-name" 
+              placeholder="Vehicle Name" 
+              required
+              />
+              <input
+               type="number" 
+               id="vehicle-year"
+              placeholder="Year" 
+              required
+              />
+              <button type="submit" class="primary-btn">
+                Add Vehicle
+              </button>
+            </form>
+
+            <!--Vehicle List(Rendered by JS)-->
+            <div id="vehicle-list"></div>
+          </section>
+
+          <!--Settings View-->
+          <section id="view-settings" class="view hidden">
+            <h3>Settings</h3>
+            <p class="muted-text">Settings will be available in future update.
+            </p>
+          </section>
+        </main>
+      </div>
+    </div>   
+
+    <!--Scripts-->
+    <script src="myGarage.js"></script>
+  </body>
+</html>
